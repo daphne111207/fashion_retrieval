@@ -2,6 +2,10 @@
 
 计算机视觉导论课程项目，第 5 组。研究问题：数据预处理与特征表示对服装图像检索性能的影响。
 
+## 数据集决定（2026-12-02）
+
+主数据集改用 LookBench，原计划的 DeepFashion Consumer-to-shop 降为备选。原因是后者需签 Release Agreement、用机构邮箱申请解压密码、图片加密，无法立即拿到；LookBench 是 Apache-2.0 公开数据集，可直接下载，自带 query/gallery 划分和 item_ID 匹配标注，天然支持 Recall@K，四个子集正好支撑按差异条件分层的实验设计。官方地址 https://huggingface.co/datasets/srpone/look-bench，国内镜像地址写在 config.py 里。
+
 ## 这个仓库怎么用
 
 代码和标注放在 Git 仓库里，跟着你走。原始大数据集不进仓库，放硬盘或网盘；平时实验只用小规模子集，子集可以放网盘，需要时下载到当前电脑。运行环境不装在本地，用 Colab 打开 `notebooks/run_in_colab.ipynb` 即可，浏览器打开就能跑，不挑电脑。
