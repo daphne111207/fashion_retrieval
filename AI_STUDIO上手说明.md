@@ -14,11 +14,20 @@
 8. 展开"高级配置"，确认算力选免费的基础版。第一次只验证数据和小规模特征，CPU 够用，后面跑深度特征再切 GPU。项目框架保持默认即可，我们会用 pip 自己装需要的包。
 9. 点"创建"。
 
-## 二、上传 notebook
+## 二、把 notebook 放进项目
 
-1. 项目创建好后点"进入"。
-2. 在左侧文件栏找到上传按钮（一个向上的箭头图标），把 `notebooks/run_in_aistudio.ipynb` 这个文件传上去。
-3. 上传后在左侧双击打开它。
+注意：AI Studio 的文件上传不支持 `.ipynb` 格式，直接上传会报错。用 git 克隆的方式把仓库拉进来，不要用上传按钮。
+
+1. 项目创建好后点"进入"，打开系统自带的 `main.ipynb`。
+2. 在这个空白 notebook 里新建一个 cell，运行下面这行命令：
+
+```
+!git clone https://github.com/daphne111207/fashion_retrieval.git
+```
+
+3. 运行完会在左侧文件栏看到 `fashion_retrieval` 文件夹。展开它，进入 `notebooks` 目录。
+4. 双击里面的 `run_in_aistudio.ipynb` 打开，这是我们要跑的 notebook。
+5. 打开后从最上面的 cell 开始逐个运行。notebook 里的克隆步骤已经改成"仓库已存在就跳过"，不会重复克隆报错。
 
 ## 三、按顺序运行
 
