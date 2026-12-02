@@ -1,0 +1,11 @@
+data/raw/*
+data/subset/*
+!data/raw/.gitkeep
+!data/subset/.gitkeep
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pth
+*.pt
+results/*.png
+.DS_Store
