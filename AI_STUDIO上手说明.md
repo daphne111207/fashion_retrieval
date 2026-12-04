@@ -11,7 +11,7 @@
 5. IDE 选 JupyterLab，不要选 VS Code。
 6. Notebook 版本保持默认的 BML Codelab 即可。
 7. 数据集配置、模型配置两项不用动，直接跳过。
-8. 展开"高级配置"，确认算力选免费的基础版。第一次只验证数据和小规模特征，CPU 够用，后面跑深度特征再切 GPU。项目框架保持默认即可，我们会用 pip 自己装需要的包。
+8. 展开"高级配置"，确认算力选免费的基础版。第一次只验证数据和小规模特征，CPU 够用，后面跑深度特征再切 GPU。项目框架保持默认的 PaddlePaddle 即可，这个页面没有 PyTorch 选项，我们也不用装 torch，深度特征已改用 PaddlePaddle 实现。
 9. 点"创建"。
 
 ## 二、把 notebook 放进项目
@@ -31,22 +31,22 @@
 
 ## 三、按顺序运行
 
-notebook 里有 20 个 cell，从第一个往下依次点运行。每个 cell 左边的播放按钮点一下，等出现结果再点下一个。
+notebook 里的 cell 从第一个往下依次点运行，每个 cell 左边的播放按钮点一下，等出现结果再点下一个。中间多了一步「第 2.5 步」，用来快速验证 Paddle 版 ResNet-50 能不能加载，第一次会下载权重，建议跑一下。
 
 几个关键 cell 说明：
 
 1. 第 0 步检测 Python 版本。如果打印"版本满足要求"就往下走；如果提示版本过低，先停下来告诉我。
 2. 第 1 步克隆仓库。AI Studio 默认工作目录是 `/home/aistudio`，notebook 会把代码克隆到 `/home/aistudio/fashion_retrieval`。如果 git clone 失败，先检查网络。
-3. 第 2 步装依赖。AI Studio 默认用清华 pip 源，很快。最后会打印 pyarrow、opencv、sklearn、torch 的版本号和 GPU 是否可用。
+3. 第 2 步装依赖。AI Studio 默认用清华 pip 源，很快。这里只补装 pyarrow、opencv、scikit-learn、scikit-image、pillow、tqdm，不装 torch。最后会打印 pyarrow、opencv、sklearn、paddle 的版本号和 paddle 的 CUDA 编译支持情况。
 4. 第 3 步下载数据并验证字段，这是最关键的一步。会先打印"识别到的匹配字段"和"全部字段"，再打印一行"关键验证：查询 300 条，某字段在 gallery 前 3000 条里能找到的 = X"。字段名会自动识别，不用管它叫 item_ID 还是 item_id。这个 X 不是 0 才能继续；如果是 0，把输出发我，说明标注对应方式和我们假设的不一样，需要改代码。
 5. 第 4 步抽图，可能要几分钟，因为要从 parquet 里解码出图片文件。
-6. 第 6 步跑基线，第一次会下载 ResNet-50 权重约 100MB，耐心等。
+6. 第 6 步跑基线，第一次会由 PaddlePaddle 下载 ImageNet 预训练 ResNet-50 权重（约 100MB，视网络而定），耐心等。
 
 ## 四、要发给我什么
 
 跑完后把这三样发我：
 
-1. 第 2 步打印的版本号，尤其是 torch 和 GPU 是否可用。
+1. 第 2 步打印的版本号，尤其是 paddle 版本和 CUDA 编译支持情况。
 2. 第 3 步的关键验证数字 X。
 3. 第 6 步最后打印的 Recall@1/5/10 数字，以及 `results/baseline.csv` 的内容。
 

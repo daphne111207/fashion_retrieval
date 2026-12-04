@@ -8,7 +8,7 @@
 
 ## 这个仓库怎么用
 
-代码和标注放在 Git 仓库里，跟着你走。原始大数据集不进仓库，放硬盘或网盘；平时实验只用小规模子集，子集可以放网盘，需要时下载到当前电脑。运行环境不装在本地，用 Colab 打开 `notebooks/run_in_colab.ipynb` 即可，浏览器打开就能跑，不挑电脑。
+代码和标注放在 Git 仓库里，跟着你走。原始大数据集不进仓库，放硬盘或网盘；平时实验只用小规模子集，子集可以放网盘，需要时下载到当前电脑。运行环境不装在本地，主环境是百度 AI Studio 的 PaddlePaddle Notebook 项目，打开 `notebooks/run_in_aistudio.ipynb` 即可，浏览器打开就能跑，不挑电脑。深度特征已改用 PaddlePaddle 实现，因为 AI Studio 的项目框架只有 PaddlePaddle，装不了 torch。`notebooks/run_in_colab.ipynb` 是旧版备份，暂未同步 Paddle 改动，先不要用。
 
 ## 目录说明
 
@@ -18,7 +18,7 @@
 4. `data/annotations/` 放标注和划分清单，是纯文本，进 Git。
 5. `results/` 放实验结果的表格和图，进 Git。
 6. `report/` 放报告草稿和答辩材料，进 Git。
-7. `notebooks/run_in_colab.ipynb` 是云端运行入口。
+7. `notebooks/run_in_aistudio.ipynb` 是当前云端运行入口；`notebooks/run_in_colab.ipynb` 是旧版备份，暂未同步 Paddle 改动。
 
 ## 数据三层策略
 
@@ -26,8 +26,8 @@
 
 ## 快速开始
 
-1. 把仓库克隆到任意电脑，或直接在 Colab 里克隆。
-2. 打开 `notebooks/run_in_colab.ipynb`，按 cell 顺序执行。第一个 cell 装依赖，第二个 cell 下载或挂载数据，后面依次调用 `code/` 里的脚本。
+1. 在百度 AI Studio 创建 Notebook 项目（项目框架保持默认 PaddlePaddle），把仓库克隆进去。
+2. 打开 `notebooks/run_in_aistudio.ipynb`，按 cell 顺序执行。先装依赖，再下载数据、抽子集、划分、跑基线。
 3. 从 `code/01_data_inspect.py` 开始，按编号做，每一步的产物写进 `results/`。
 
 ## 代码文件与待办清单的对应关系

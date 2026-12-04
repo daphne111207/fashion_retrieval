@@ -11,11 +11,11 @@ import numpy as np
 from pathlib import Path
 
 try:
-    import torch
-    import torchvision.models as models
-    import torchvision.transforms as T
+    import paddle
+    import paddle.vision.models as models
+    import paddle.vision.transforms as T
 except ImportError:
-    torch = None
+    paddle = None
 
 
 def color_histogram(image_bgr, color_space="HSV", bins=(16, 8)):
@@ -60,37 +60,64 @@ def hog_feature(image_bgr):
     return feature.astype(np.float32)
 
 
-class ResNet50Extractor:
-    """预训练 ResNet-50 特征提取器，冻结骨干。
+def _cuda_available():
+    """兼容不同 PaddlePaddle 版本地判断 CUDA 是否真的可用。"""
+    if not paddle.is_compiled_with_cuda():
+        return False
+    try:
+        return paddle.device.cuda.device_count() >= 1
+    except Exception:
+        try:
+            return paddle.cuda.device_count() >= 1
+        except Exception:
+            return False
 
-    TODO 第 10 步：确认权重能下载。第一次运行会联网下载权重。
-    权重版本要记录下来，保证可复现。
+
+class ResNet50Extractor:
+    """预训练 ResNet-50 特征提取器，使用 PaddlePaddle 实现，冻结骨干。
+
+    百度 AI Studio 的 Notebook 项目基于 PaddlePaddle 框架，不能安装 torch，
+    所以这里用 paddle.vision.models.resnet50(pretrained=True) 加载 ImageNet
+    预训练权重，去掉分类层后取 2048 维特征。研究问题不变：仍是"手工特征
+    对比预训练深度特征"，只是实现框架从 PyTorch 换成 PaddlePaddle。
+    第一次运行会联网下载权重，权重来源要记录，保证可复现。
     """
 
     def __init__(self, device=None):
-        if torch is None:
-            raise RuntimeError("需要安装 torch 和 torchvision")
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        weights = models.ResNet50_Weights.IMAGENET1K_V1
-        self.preprocess = weights.transforms()
-        model = models.resnet50(weights=weights)
+        if paddle is None:
+            raise RuntimeError("当前环境缺少 PaddlePaddle，请在 AI Studio 的 PaddlePaddle 项目中运行")
+        use_gpu = _cuda_available()
+        self.device = device or ("gpu" if use_gpu else "cpu")
+        paddle.set_device(self.device)
+
+        # 与 torchvision 官方 ResNet50_Weights.IMAGENET1K_V1 的预处理保持一致
+        self.preprocess = T.Compose([
+            T.Resize(232),
+            T.CenterCrop(224),
+            T.ToTensor(),
+            T.Normalize(mean=[0.485, 0.456, 0.406],
+                        std=[0.229, 0.224, 0.225],
+                        data_format="CHW"),
+        ])
+
+        model = models.resnet50(pretrained=True)
         # 去掉最后的分类层，取 2048 维特征
-        model.fc = torch.nn.Identity()
+        model.fc = paddle.nn.Identity()
         model.eval()
         for p in model.parameters():
-            p.requires_grad = False
-        self.model = model.to(self.device)
-        self.weight_name = "ResNet50_Weights.IMAGENET1K_V1"
+            p.stop_gradient = True
+        self.model = model
+        self.weight_name = "PaddlePaddle ResNet50 ImageNet pretrained"
 
     def __call__(self, image_bgr):
         rgb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
         # OpenCV 图是 numpy HWC，转成 PIL 再交给官方预处理
         from PIL import Image
         pil = Image.fromarray(rgb)
-        tensor = self.preprocess(pil).unsqueeze(0).to(self.device)
-        with torch.no_grad():
+        tensor = self.preprocess(pil).unsqueeze(0)
+        with paddle.no_grad():
             feature = self.model(tensor)
-        return feature.cpu().numpy().reshape(-1).astype(np.float32)
+        return feature.numpy().reshape(-1).astype(np.float32)
 
 
 def extract_for_manifest(manifest_path, method="resnet50", out_path=None):
