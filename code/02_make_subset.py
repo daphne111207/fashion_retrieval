@@ -13,8 +13,7 @@
 2. data/subset/gallery/ 下的商品图
 3. data/annotations/lookbench_query.csv 和 lookbench_gallery.csv
 
-依赖：pyarrow 或 datasets（Colab 自带）。本地 Python 3.13 装不上 pyarrow，
-所以本脚本建议在 Colab 运行。
+依赖：pyarrow 或 datasets。环境按接手说明里的步骤安装即可。
 """
 
 import csv
@@ -55,7 +54,7 @@ def read_parquet_rows(path):
         return list(table)
     except ImportError as e:
         raise RuntimeError(
-            "需要 pyarrow 或 datasets 才能读 parquet。请在 Colab 运行本脚本。"
+            "需要 pyarrow 或 datasets 才能读 parquet。请先按接手说明安装依赖。"
         ) from e
 
 

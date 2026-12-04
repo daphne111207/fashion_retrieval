@@ -76,16 +76,15 @@ def _cuda_available():
 class ResNet50Extractor:
     """预训练 ResNet-50 特征提取器，使用 PaddlePaddle 实现，冻结骨干。
 
-    百度 AI Studio 的 Notebook 项目基于 PaddlePaddle 框架，不能安装 torch，
-    所以这里用 paddle.vision.models.resnet50(pretrained=True) 加载 ImageNet
+    这里用 paddle.vision.models.resnet50(pretrained=True) 加载 ImageNet
     预训练权重，去掉分类层后取 2048 维特征。研究问题不变：仍是"手工特征
-    对比预训练深度特征"，只是实现框架从 PyTorch 换成 PaddlePaddle。
+    对比预训练深度特征"，实现框架为 PaddlePaddle。
     第一次运行会联网下载权重，权重来源要记录，保证可复现。
     """
 
     def __init__(self, device=None):
         if paddle is None:
-            raise RuntimeError("当前环境缺少 PaddlePaddle，请在 AI Studio 的 PaddlePaddle 项目中运行")
+            raise RuntimeError("当前环境缺少 PaddlePaddle，请先按接手说明安装依赖")
         use_gpu = _cuda_available()
         self.device = device or ("gpu" if use_gpu else "cpu")
         paddle.set_device(self.device)

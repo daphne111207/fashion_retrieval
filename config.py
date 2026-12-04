@@ -1,22 +1,11 @@
 """全局配置。所有路径和参数集中在这里，其他脚本从此处读取。
 
-本地运行和 Colab 运行用自动探测区分，不需要手动改路径。
+以本文件所在目录为项目根目录，不需要手动改路径。
 """
 
 from pathlib import Path
 
-try:
-    from google.colab import drive
-    IN_COLAB = True
-except ImportError:
-    IN_COLAB = False
-
-if IN_COLAB:
-    # Colab 中把仓库挂载到 /content/drive/MyDrive/fashion_retrieval
-    ROOT = Path("/content/drive/MyDrive/fashion_retrieval")
-else:
-    # 本地运行时，以本文件所在目录为根
-    ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
 
 DATA_RAW = ROOT / "data" / "raw"
 DATA_SUBSET = ROOT / "data" / "subset"
