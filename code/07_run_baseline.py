@@ -81,10 +81,20 @@ def extract(method, paths):
 
 
 def main():
-    query = load_annotations("query")
-    gallery = load_annotations("gallery")
+    import cv2
+
+    def readable(row):
+        """过滤掉不存在或 OpenCV 读不出来的图片，避免 cvtColor 空图报错。"""
+        p = Path(row["path"])
+        return p.exists() and cv2.imread(str(p)) is not None
+
+    query_all = load_annotations("query")
+    gallery_all = load_annotations("gallery")
+    query = [r for r in query_all if readable(r)]
+    gallery = [r for r in gallery_all if readable(r)]
+    print(f"过滤不可读图片：query {len(query_all) - len(query)} 张，gallery {len(gallery_all) - len(gallery)} 张")
     if not query or not gallery:
-        print("没有标注，先运行 02_make_subset.py。")
+        print("没有可用标注，先运行 02_make_subset.py。")
         return
 
     item_index = build_item_index(gallery)
