@@ -60,8 +60,17 @@ def read_parquet_rows(path):
 
 
 def save_image(image_value, out_path):
-    """把 parquet 里的 image 字段写成图片文件。"""
+    """把 parquet 里的 image 字段写成图片文件。
+
+    兼容三种情况：datasets 解码后的 PIL Image（最常见）、
+    原始 bytes、以及 {"bytes": ...} 字典。
+    """
     if out_path.exists():
+        return
+    if image_value is None:
+        return
+    if hasattr(image_value, "save"):
+        image_value.convert("RGB").save(out_path, format="JPEG", quality=95)
         return
     if isinstance(image_value, dict):
         data = image_value.get("bytes")
