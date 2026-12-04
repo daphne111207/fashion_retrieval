@@ -43,16 +43,16 @@ def download_parquet(filename):
 
 
 def read_parquet_rows(path):
-    """读 parquet，返回字典列表。优先用 datasets，其次 pandas+pyarrow。"""
+    """读 parquet，返回字典列表。优先 pandas+pyarrow，避免 datasets 缓存误读旧文件。"""
+    try:
+        import pandas as pd
+        return pd.read_parquet(path).to_dict("records")
+    except ImportError:
+        pass
     try:
         from datasets import load_dataset
         table = load_dataset("parquet", data_files=str(path), split="train")
         return list(table)
-    except ImportError:
-        pass
-    try:
-        import pandas as pd
-        return pd.read_parquet(path).to_dict("records")
     except ImportError as e:
         raise RuntimeError(
             "需要 pyarrow 或 datasets 才能读 parquet。请在 Colab 运行本脚本。"
