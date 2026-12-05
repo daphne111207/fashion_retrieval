@@ -29,6 +29,8 @@ def color_histogram(image_bgr, color_space="HSV", bins=(16, 8)):
         channels = [0, 1]
         ranges = [0, 180, 0, 256]
     else:
+        # RGB 模式直接用原 BGR 三通道统计；通道顺序不影响直方图分布
+        converted = image_bgr
         channels = [0, 1, 2]
         ranges = [0, 256, 0, 256, 0, 256]
 
