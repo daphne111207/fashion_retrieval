@@ -1,0 +1,21 @@
+=== 子集 real_streetlook ===
+    real_streetlook/query 已处理 200/300
+    query: 300 张, 标注 real_streetlook_query.csv
+    real_streetlook/gallery 已处理 200/3000
+    real_streetlook/gallery 已处理 400/3000
+    real_streetlook/gallery 已处理 600/3000
+    real_streetlook/gallery 已处理 800/3000
+    real_streetlook/gallery 已处理 1000/3000
+    real_streetlook/gallery 已处理 1200/3000
+    real_streetlook/gallery 已处理 1400/3000
+    real_streetlook/gallery 已处理 1600/3000
+    real_streetlook/gallery 已处理 1800/3000
+    real_streetlook/gallery 已处理 2000/3000
+    real_streetlook/gallery 已处理 2200/3000
+    real_streetlook/gallery 已处理 2400/3000
+    real_streetlook/gallery 已处理 2600/3000
+    real_streetlook/gallery 已处理 2800/3000
+    real_streetlook/gallery 已处理 3000/3000
+    gallery: 3000 张, 标注 real_streetlook_gallery.csv
+  匹配 300/300
+全部子集抽图完成

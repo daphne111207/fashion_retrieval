@@ -1,0 +1,120 @@
+��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+C:\Users\mount\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+加载 ResNet-50 ...
+[2026-12-05 13:29:09,260] [    INFO] download.py:116 - unique_endpoints {''}
+[2026-12-05 13:29:09,261] [    INFO] download.py:248 - File C:\Users\mount/.cache/paddle/hapi/weights\resnet50.pdparams md5 checking...
+[2026-12-05 13:29:09,849] [    INFO] download.py:155 - Found C:\Users\mount/.cache/paddle/hapi/weights\resnet50.pdparams
+
+=== [real_studio_flat] 查询 300 / 商品 3000 ===
+  抽取 color_hist 特征 ...
+  抽取 resnet50 特征 ...
+
+=== [aigen_studio] 查询 193 / 商品 979 ===
+  抽取 color_hist 特征 ...
+  抽取 resnet50 特征 ...
+
+=== [real_streetlook] 查询 300 / 商品 3000 ===
+  抽取 color_hist 特征 ...
+  抽取 resnet50 特征 ...
+  已写 stratified_by_subset.csv (6 行)
+  已写 stratified_by_attribute.csv (58 行)
+  已写 stratified_by_category.csv (52 行)
+
+颜色离散度中位数阈值: 49.79
+  已写 stratified_by_cat_type.csv (52 行)
+  类别归类（离散度低=款式主导型）:
+    Burning Shoes PALUCK AND LAGE: 颜色主导型
+    Chunky Crew Neck Sweater: 颜色主导型
+    KATE FAUX LEATHER SHORTS - BLACK: 颜色主导型
+    Leather Jacket: 颜色主导型
+    Lindex Skirt Mary Kram: 款式主导型
+    Minnie Rose - Cashmere Fringe: 款式主导型
+    Nike Air Force 1 sneaker: 款式主导型
+    Saint Laurent handbag: 款式主导型
+    T-shirt: 款式主导型
+    THE TRESA DRESS: 颜色主导型
+    Wellies: 颜色主导型
+    YSL Crossbody Bag: 颜色主导型
+    bag: 颜色主导型
+    belt: 颜色主导型
+    biker leather jacket: 颜色主导型
+    blouse: 款式主导型
+    boot: 颜色主导型
+    boot cut pants: 颜色主导型
+    boots: 颜色主导型
+    boxer briefs: 颜色主导型
+    brown satin skirt: 颜色主导型
+    cape: 颜色主导型
+    cardigan: 款式主导型
+    clutch bag: 颜色主导型
+    coat: 颜色主导型
+    denim shorts: 款式主导型
+    denim skirt: 款式主导型
+    denim vest: 款式主导型
+    drawstring bag: 颜色主导型
+    dress: 颜色主导型
+    duffel bag: 颜色主导型
+    gladiator sandals: 颜色主导型
+    glasses: 颜色主导型
+    glove: 颜色主导型
+    handbag: 颜色主导型
+    hat: 颜色主导型
+    headband: 颜色主导型
+    high heel pump: 颜色主导型
+    high-heeled pump: 颜色主导型
+    high-heeled sandal: 颜色主导型
+    high-heeled sandals: 款式主导型
+    high-heeled shoe: 颜色主导型
+    hoodie: 款式主导型
+    jacket: 颜色主导型
+    jeans: 款式主导型
+    jumpsuit: 颜色主导型
+    knee-high boot: 颜色主导型
+    knee-high boots: 颜色主导型
+    loafer: 颜色主导型
+    long sleeve t-shirt: 款式主导型
+    over-the-knee boots: 颜色主导型
+    pants: 颜色主导型
+    pleated skirt: 款式主导型
+    polo shirt: 颜色主导型
+    product label: 颜色主导型
+    red high-heeled sandals: 颜色主导型
+    running shoes: 款式主导型
+    sandals: 款式主导型
+    scarf: 颜色主导型
+    shirt: 款式主导型
+    shoe: 颜色主导型
+    shoe lace: 款式主导型
+    shoe sole: 款式主导型
+    shoes: 颜色主导型
+    shorts: 款式主导型
+    skirt: 颜色主导型
+    sneaker: 款式主导型
+    sneakers: 款式主导型
+    sock: 颜色主导型
+    sock boot: 颜色主导型
+    sweater: 颜色主导型
+    sweatshirt: 款式主导型
+    t-shirt: 款式主导型
+    tie: 颜色主导型
+    tights: 颜色主导型
+    tote bag: 颜色主导型
+    transparent tote bag: 款式主导型
+    trench coat: 颜色主导型
+    umbrella: 颜色主导型
+    vest: 颜色主导型
+    white casual sneaker: 款式主导型
+    white low-top sneaker: 款式主导型
+    white low-top sneakers: 款式主导型
+    white slip-on sneaker: 款式主导型
+    white slip-on sneakers: 款式主导型
+    white sneaker: 款式主导型
+    white sneakers: 款式主导型
+    white t-shirt: 款式主导型
+    wide leg boot cut pants: 颜色主导型
+    КОЛГОТКИ 40DEN: 颜色主导型
+    サテンラインロングスカート: 颜色主导型
+    交警白手套 L9039: 款式主导型
+
+路线 A 分层统计完成

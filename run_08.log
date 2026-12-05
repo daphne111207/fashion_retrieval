@@ -1,0 +1,25 @@
+��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+C:\Users\mount\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+固定数据: 查询 300 张, 商品库 3000 张, 商品 824 个
+E1 颜色直方图 RGB + 拉伸 ...
+  R@1=0.3967 R@5=0.5500 R@10=0.5867
+E2 颜色直方图 HSV + 拉伸 ...
+  R@1=0.3167 R@5=0.4567 R@10=0.5067
+E3 颜色直方图 HSV + 保比例裁剪 ...
+  R@1=0.3033 R@5=0.4467 R@10=0.4933
+加载 ResNet-50 ...
+[2026-12-04 22:21:21,824] [    INFO] download.py:116 - unique_endpoints {''}
+[2026-12-04 22:21:21,824] [    INFO] download.py:248 - File C:\Users\mount/.cache/paddle/hapi/weights\resnet50.pdparams md5 checking...
+[2026-12-04 22:21:22,093] [    INFO] download.py:155 - Found C:\Users\mount/.cache/paddle/hapi/weights\resnet50.pdparams
+E5 ResNet-50 官方(保比例中心裁剪) ...
+  R@1=0.5300 R@5=0.7333 R@10=0.8100
+E4 ResNet-50 拉伸 ...
+  R@1=0.5133 R@5=0.7433 R@10=0.8067
+
+预处理对照表已写入 D:\cv_project\fashion_retrieval\results\preprocess_ablation.csv
+
+=== 差分解读 ===
+颜色空间 RGB->HSV (直方图): R@5 0.5500 -> 0.4567 (Δ=-0.0933)
+几何处理 拉伸->裁剪 (直方图): R@5 0.4567 -> 0.4467 (Δ=-0.0100)
+几何处理 拉伸->裁剪 (ResNet): R@5 0.7433 -> 0.7333 (Δ=-0.0100)

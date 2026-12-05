@@ -1,0 +1,5 @@
+组互斥检查通过：没有商品跨集合。
+train: 2557 张图，701 个商品组
+val: 443 张图，123 个商品组
+划分清单已写入 D:\cv_project\fashion_retrieval\data\annotations\manifest_split.csv，进 Git，所有实验共用这一份。
+注意：测试用官方 query split，不参与训练，也不反复调参。

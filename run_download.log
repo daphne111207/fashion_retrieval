@@ -1,0 +1,11 @@
+Python 3.13.14
+代码重建完成：23 个文件 -> D:\cv_project\fashion_retrieval
+下载数据（支持断点续传，断开后重跑本脚本即可继续）…
+query.parquet 下载完成：248.0 MB
+gallery.parquet 下载完成：65.4 MB
+
+全部准备完成。接下来在项目目录运行：
+  cd D:\cv_project\fashion_retrieval
+  python code/02_make_subset.py
+  python code/03_split.py
+  python code/07_run_baseline.py

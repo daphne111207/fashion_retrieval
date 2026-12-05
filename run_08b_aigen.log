@@ -1,0 +1,9 @@
+=== 子集 aigen_studio ===
+    query: 193 张, 标注 aigen_studio_query.csv
+    aigen_studio/gallery 已处理 200/979
+    aigen_studio/gallery 已处理 400/979
+    aigen_studio/gallery 已处理 600/979
+    aigen_studio/gallery 已处理 800/979
+    gallery: 979 张, 标注 aigen_studio_gallery.csv
+  匹配 193/193
+全部子集抽图完成

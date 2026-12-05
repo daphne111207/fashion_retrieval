@@ -1,0 +1,23 @@
+数据集：LookBench v20251201，子集：real_studio_flat
+已存在，跳过下载：D:\cv_project\fashion_retrieval\data\subset\real_studio_flat_query.parquet
+  query 已处理 200/300
+query: 300 张图，标注写入 D:\cv_project\fashion_retrieval\data\annotations\lookbench_query.csv
+已存在，跳过下载：D:\cv_project\fashion_retrieval\data\subset\real_studio_flat_gallery.parquet
+  gallery 已处理 200/3000
+  gallery 已处理 400/3000
+  gallery 已处理 600/3000
+  gallery 已处理 800/3000
+  gallery 已处理 1000/3000
+  gallery 已处理 1200/3000
+  gallery 已处理 1400/3000
+  gallery 已处理 1600/3000
+  gallery 已处理 1800/3000
+  gallery 已处理 2000/3000
+  gallery 已处理 2200/3000
+  gallery 已处理 2400/3000
+  gallery 已处理 2600/3000
+  gallery 已处理 2800/3000
+  gallery 已处理 3000/3000
+gallery: 3000 张图，标注写入 D:\cv_project\fashion_retrieval\data\annotations\lookbench_gallery.csv
+查询中能在商品库找到匹配的：300/300
+下一步：运行 03_split.py 做组互斥检查。
